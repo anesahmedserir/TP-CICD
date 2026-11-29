@@ -1,0 +1,44 @@
+name: Python CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run tests
+      run: python -m unittest discover -s tests -v
+      env:
+        PYTHONPATH: .
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+    - name: Generate Report
+      run: echo "Rapport de notes généré par la CI" > report.txt
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: notes-report
+        path: report.txt
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+    - name: Download Artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: notes-report
+    - name: Display Report Content
+      run: |
+        echo "--- Contenu du rapport récupéré ---"
+        cat report.txt
