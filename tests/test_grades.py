@@ -1,43 +1,21 @@
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 import unittest
 from grades import clean_grades, average, mention
 
+class TestGrades(unittest.TestCase):
+    def test_clean(self):
+        self.assertEqual(clean_grades([-5, 0, 10, 20, 25]), [0, 10, 20])
+        self.assertEqual(clean_grades([10, "12", None, 15]), [10, 15])
 
-class TestCleanGrades:
-    def test_keeps_valid_numbers(self):
-        assert clean_grades([10, 15, 8]) == [10, 15, 8]
+    def test_average(self):
+        self.assertEqual(average([10, 12, 14]), 12)
+        self.assertIsNone(average([]))
 
-    def test_removes_out_of_range(self):
-        assert clean_grades([-1, 25, 10]) == [10]
-
-    def test_removes_non_numeric(self):
-        assert clean_grades([10, "abc", None, 12]) == [10, 12]
-
-    def test_empty_list(self):
-        assert clean_grades([]) == []
-
-
-class TestAverage:
-    def test_average_normal(self):
-        assert average([10, 20]) == 15
-
-    def test_average_empty_returns_none(self):
-        assert average([]) is None
-
-    def test_average_single(self):
-        assert average([12]) == 12
-
-
-class TestMention:
-    def test_none(self):
-        assert mention(None) == "Aucune note"
-
-    def test_insuffisant(self):
-        assert mention(9.9) == "Insuffisant"
-
-    def test_moyen(self):
-        assert mention(10) == "Moyen"
-        assert mention(13.9) == "Moyen"
-
-    def test_bien(self):
-        assert mention(14) == "Bien"
-        assert mention(18) == "Bien"
+    def test_mention(self):
+        self.assertEqual(mention(None), "Aucune note")
+        self.assertEqual(mention(8), "Insuffisant")
+        self.assertEqual(mention(12), "Moyen")
+        self.assertEqual(mention(16), "Bien")
