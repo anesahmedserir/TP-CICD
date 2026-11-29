@@ -9,14 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+    
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
         python-version: "3.12"
+        
     - name: Run tests
       run: python -m unittest discover -s tests -v
-      env:
-        PYTHONPATH: .
 
   build:
     needs: test
@@ -24,6 +24,7 @@ jobs:
     steps:
     - name: Generate Report
       run: echo "Rapport de notes généré par la CI" > report.txt
+      
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
@@ -38,6 +39,7 @@ jobs:
       uses: actions/download-artifact@v4
       with:
         name: notes-report
+        
     - name: Display Report Content
       run: |
         echo "--- Contenu du rapport récupéré ---"
