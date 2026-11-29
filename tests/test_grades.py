@@ -3,7 +3,7 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 import unittest
-from grades import clean_grades, average, mention
+from grades import clean_grades, average, mention, max_grade
 
 class TestGrades(unittest.TestCase):
     def test_clean(self):
@@ -19,3 +19,7 @@ class TestGrades(unittest.TestCase):
         self.assertEqual(mention(8), "Insuffisant")
         self.assertEqual(mention(12), "Moyen")
         self.assertEqual(mention(16), "Bien")
+
+    def test_max_grade(self):
+        self.assertEqual(max_grade([10, 18, 12]), 18)
+        self.assertIsNone(max_grade([]))
