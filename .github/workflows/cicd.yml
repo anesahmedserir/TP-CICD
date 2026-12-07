@@ -5,7 +5,20 @@ on:
     branches: [ "main" ]
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Generate Report
+      run: echo "Rapport de notes généré par la CI" > report.txt
+      
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: notes-report
+        path: report.txt
+
   test:
+    needs: build
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -18,21 +31,8 @@ jobs:
     - name: Run tests
       run: python -m unittest discover -s tests -v
 
-  build:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-    - name: Generate Report
-      run: echo "Rapport de notes généré par la CI" > report.txt
-      
-    - name: Upload Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: notes-report
-        path: report.txt
-
   deploy:
-    needs: build
+    needs: [build, test]
     runs-on: ubuntu-latest
     steps:
     - name: Download Artifact
